@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe Dashboard</title>
+    <link rel="stylesheet" href="UnNamed.css">
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <header class="header-section">
+            <div class="logo">MARKET-CHECK</div>
+            <div class="search-box">
+                <input type="text" id="tickerInput" placeholder="티커 입력 (예: TSLA)">
+                <button id="searchBtn">조회</button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <section class="gauge-section card">
+                <h4>Stock Sentiment</h4>
+                <div id="gauge_stock"></div>
+            </section>
+            
+            <section class="gauge-section card">
+                <h4>NASDAQ 100</h4>
+                <div id="gauge_qqq"></div>
+            </section>
+            
+            <section class="gauge-section card">
+                <h4>S&P 500</h4>
+                <div id="gauge_spy"></div>
+            </section>
+
+            <section class="heatmap-section card">
+                <h3>Market Heatmap</h3>
+                <div id="heatmap_container"></div>
+            </section>
+            
+            <section class="chart-section card">
+                <h3>Stock Analysis</h3>
+                <div id="tradingview_main"></div>
+            </section>
+        </main>
+    </div>
+    <script src="UnNamed.js"></script>
+</body>
+</html>

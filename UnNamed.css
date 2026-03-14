@@ -1,0 +1,153 @@
+/* 기본 초기화 */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0d1117;
+    color:#e6edf3;
+    font-family:'Segoe UI',sans-serif;
+    display:flex;
+    justify-content:center;
+}
+
+/* 전체 컨테이너 */
+.dashboard-wrapper{
+    width:100%;
+    max-width:1300px;
+    padding:25px;
+}
+
+/* 헤더 */
+.header-section{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #30363d;
+    padding-bottom:15px;
+    margin-bottom:20px;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:700;
+    color:#58a6ff;
+    letter-spacing:1px;
+}
+
+/* 검색 박스 */
+.search-box{
+    display:flex;
+    gap:8px;
+}
+
+.search-box input{
+    padding:8px 10px;
+    border-radius:6px;
+    border:1px solid #30363d;
+    background:#0d1117;
+    color:white;
+    outline:none;
+    transition:all .25s;
+}
+
+.search-box input:focus{
+    border-color:#58a6ff;
+    box-shadow:0 0 6px rgba(88,166,255,0.4);
+}
+
+.search-box button{
+    padding:8px 16px;
+    background:#238636;
+    border:none;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+    font-weight:500;
+    transition:all .2s;
+}
+
+.search-box button:hover{
+    background:#2ea043;
+}
+
+/* 메인 그리드 */
+.dashboard-main{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    grid-template-rows:250px 550px;
+    gap:18px;
+}
+
+/* 카드 */
+.card{
+    background:#161b22;
+    border:1px solid #30363d;
+    border-radius:10px;
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    overflow:hidden;
+    transition:all .3s ease;
+}
+
+/* 카드 hover 효과 */
+.card:hover{
+    transform:translateY(-4px);
+    border-color:#58a6ff;
+    box-shadow:0 10px 25px rgba(0,0,0,0.6);
+}
+
+/* 카드 제목 */
+h4,h3{
+    font-size:.8rem;
+    color:#8b949e;
+    margin-bottom:8px;
+    text-align:center;
+    letter-spacing:.5px;
+}
+
+/* 게이지 영역 */
+.gauge-section{
+    grid-column:span 2;
+}
+
+/* 히트맵 */
+.heatmap-section{
+    grid-column:span 3;
+}
+
+/* 차트 */
+.chart-section{
+    grid-column:span 3;
+}
+
+/* 위젯 영역 */
+#gauge_stock,
+#gauge_qqq,
+#gauge_spy,
+#heatmap_container,
+#tradingview_main{
+    width:100%;
+    height:calc(100% - 25px);
+}
+
+/* 반응형 */
+@media (max-width:1000px){
+
+.dashboard-main{
+    grid-template-columns:1fr;
+    grid-template-rows:auto;
+}
+
+.gauge-section,
+.heatmap-section,
+.chart-section{
+    grid-column:span 1;
+    height:300px;
+}
+
+}
